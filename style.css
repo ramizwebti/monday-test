@@ -210,3 +210,6 @@ summary{color:var(--blue);cursor:pointer;font-weight:600}
 .reviewLine{grid-column:1/-1;background:var(--tint);color:var(--tone);font-size:14px;padding:11px 14px;border-radius:8px}
 @media(max-width:850px){.review{grid-template-columns:1fr}.tools{margin-left:auto}}
 @media(max-width:520px){#votes{grid-template-columns:1fr}.review{padding:17px}.tools{flex-wrap:wrap;gap:6px}.tools button{padding:7px 8px}.tools svg{display:none}.comparison th,.comparison td{padding:7px 3px;font-size:12px}.interventions{margin:0;padding:12px}.interventions label{font-size:13px}.tools button{font-size:12.5px}}
+.reviewSummary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;margin:-4px 0 14px;background:var(--tint);color:var(--tone);border-left:4px solid var(--tone);border-radius:7px;font-size:14px;font-weight:550}
+.reviewSummary button{font-size:13px;padding:7px 11px;min-height:34px}
+@media(max-width:600px){.reviewSummary{align-items:flex-start;flex-direction:column;font-size:13px}}

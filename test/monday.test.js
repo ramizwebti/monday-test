@@ -148,3 +148,19 @@ test('the web interface has no analytics, persistence, uploads or network API',(
   assert.doesNotMatch(all,/\b(fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|indexedDB)\b|type="file"|@import/);
   assert.match(all,/connect-src 'none'/);
 });
+test('a participant pause is the first result before technical checks on a team report',()=>{
+  const t=correct(); t.mode='team';
+  const text=M.teamReceipt(t,{resident:'hold',staff:'clear'});
+  assert.match(text.split('\n')[1],/Paused by a reviewer/);
+  assert.ok(text.indexOf('Pause and revisit')<text.indexOf('6 met'));
+  assert.throws(()=>M.teamReceipt(correct(),{resident:'clear',staff:'clear'}),TypeError);
+});
+test('changing evidence reopens previous clear reviews while preserving every pause',()=>{
+  const values=['hold','pending','clear'];
+  for(const resident of values)for(const staff of values) {
+    const first={resident,staff};const updated=M.revisit(first);
+    assert.deepEqual(updated,{resident:resident==='hold'?'hold':'pending',staff:staff==='hold'?'hold':'pending'});
+    assert.deepEqual(first,{resident,staff});
+    assert.deepEqual(M.revisit(updated),updated);
+  }
+});

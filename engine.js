@@ -195,9 +195,20 @@
     if(keys.some(k=>votes[k]==='pending'))return {status:'unknown',lines,detail:'Six checks met. The joint review is still open.'};
     return {status:'pass',lines,detail:'Rehearsal complete. Both groups reviewed it. The decision to switch remains with the people involved.'};
   }
+  function teamReceipt(state,votes) {
+    guard(state.mode==='team','Joint review requires a team exercise.');
+    const result=review(report(state),votes);
+    const lines=receipt(state).split('\n');
+    lines.splice(1,0,'JOINT REVIEW · '+result.detail,...result.lines,'');
+    return lines.join('\n');
+  }
+  function revisit(votes) {
+    exact(votes,['resident','staff']);
+    return Object.fromEntries(Object.entries(votes).map(([key,value])=>[key,value==='hold'?'hold':'pending']));
+  }
   function freeze(x) {
     if(x && typeof x==='object') { for (const v of Object.values(x)) freeze(v); Object.freeze(x); }
     return x;
   }
-  return freeze({version, rules,deadline,arrival,unknown,allFields,fixture,start,evaluate,report,receipt,review});
+  return freeze({version, rules,deadline,arrival,unknown,allFields,fixture,start,evaluate,report,receipt,review,teamReceipt,revisit});
 });

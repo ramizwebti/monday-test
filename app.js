@@ -46,7 +46,7 @@
     const demo=mode==='example';
     for(const m of ['example','team'])$(m).setAttribute('aria-pressed',String(mode===m));
     $('teamBrief').hidden=demo;$('after').hidden=!demo;
-    $('review').hidden=demo;$('compare').hidden=!demo;
+    $('review').hidden=demo;$('compare').hidden=!demo;$('reviewSummary').hidden=demo;
     if(!demo)refreshVotes(r);
     $('due').value=current().due;
     put('kicker',demo?'Service continuity  /  Fictional example':'Service continuity  /  Team rehearsal');
@@ -56,7 +56,12 @@
     if(!demo&&r.missing===r.items.reduce((n,x)=>n+x.checks.length,0)){
       first='Rehearse the switch.';second='Start with six cases.';
     }
-    $('headline').replaceChildren(document.createTextNode(first),el('span',second,r.status));
+    const pause=!demo&&Object.values(votes).includes('hold');
+    if(pause) {
+      first='A reviewer called a pause.';
+      second='Review the concern.';
+    }
+    $('headline').replaceChildren(document.createTextNode(first+' '),el('span',second,pause?'fail':r.status));
     put('lead',demo?'A nonprofit changes software on Friday. Will people still get the follow-up they asked for on Monday?':'Use a training space or a paper exercise. A missing observation stays unverified. Your choices last only in this tab.');
     $('totals').innerHTML=levels.map(k=>'<span class="stat">'+mark(k)+r[k]+' '+names[k].toLowerCase()+'</span>').join('');
     diagram(r);
@@ -223,9 +228,10 @@
       catch {const selection=window.getSelection();selection.removeAllRanges();const range=document.createRange();range.selectNodeContents(pre);selection.addRange(range);copy.textContent='Selected · use Ctrl/Cmd+C';}
     });
     const pending=r.items.findIndex(i=>i.status!=='pass');
+    const needsReview=mode==='team'&&(Object.values(votes).includes('hold')||(pending<0&&Object.values(votes).includes('pending')));
     if(mode==='team')head.textContent=M.review(r,votes).detail;
     show('Rehearsal report',[head,pre],[copy,button('Print report','lined',()=>print(false)),
-      button(pending<0?'Close':'Review first open check','primary',()=>{close();if(pending>=0)choose(pending);})]);
+      button(needsReview?'Return to joint review':pending<0?'Close':'Review first open check','primary',()=>{close();if(needsReview)$('goReview').click();else if(pending>=0)choose(pending);})]);
   }
   function reset() {
     const demo=mode==='example';
@@ -235,19 +241,24 @@
       [button('Keep current work','lined',close),button(demo?'Reset example':'Clear rehearsal','primary',go)]);
   }
   function reopen() {
-    for(const key of Object.keys(votes)) if(votes[key]==='clear')votes[key]='pending';
+    votes=M.revisit(votes);
   }
   function refreshVotes(r) {
     for (const key of Object.keys(votes))$(key).value=votes[key];
     const review=M.review(r,votes);
     $('reviewStatus').className='reviewLine '+review.status;
     put('reviewStatus',review.detail);
+    $('reviewSummary').className='reviewSummary '+review.status;
+    const hold=Object.values(votes).includes('hold');
+    const both=Object.values(votes).every(v=>v==='clear');
+    const pending=Object.values(votes).filter(v=>v==='pending').length;
+    const label=hold?'Joint review paused. ':both?'Both groups have reviewed. ':pending===1?'One group still needs to review. ':'Both groups still need to review. ';
+    put('jointResult',hold?review.detail:label+(r.fail?'At least one check failed.':r.unknown?'Some evidence is missing.':both?'The decision to switch stays with the team.':'All six technical checks were met.'));
   }
   function reportText() {
     const state=current();
     if(mode==='example')return M.receipt(state);
-    const review=M.review(M.report(state),votes);
-    return M.receipt(state)+'\n\nJoint review\n'+review.lines.join('\n')+'\n'+review.detail;
+    return M.teamReceipt(state,votes);
   }
   function compareRuns() {
     const body=el('div');
@@ -289,8 +300,12 @@
     show('Same records, different handoff',[body],[button('Close comparison','primary',close)]);
   }
   $('compare').onclick=compareRuns;
+  $('goReview').onclick=()=>{
+    $('review').scrollIntoView({block:'center'});
+    $('resident').focus({preventScroll:true});
+  };
   for(const key of Object.keys(votes)) $(key).onchange=e=>{
-    votes[key]=e.target.value;refreshVotes(M.report(current()));say($('reviewStatus').textContent);
+    votes[key]=e.target.value;summary(M.report(current()));say($('reviewStatus').textContent);
   };
   $('close').onclick=close;
   $('example').onclick=()=>switchMode('example');

@@ -2,7 +2,7 @@
 
 **Six records made it through a software switch. Who still gets a callback?**
 
-[Try the rehearsal](https://ramizwebti.github.io/monday-test/) · [Field guide](FIELD-GUIDE.md) · [Observation format](FORMAT.md)
+[Try the rehearsal](https://ramizwebti.github.io/monday-test/) · [Field guide](FIELD-GUIDE.md) · [Observation format](FORMAT.md) · [MIT license](LICENSE)
 
 A small nonprofit changes software on Friday. Its new queue has every row. On Monday one task has no owner, another person has withdrawn permission, and two desks are preparing the same call. A volunteer’s view of a private note has never been checked.
 
@@ -46,7 +46,7 @@ The [format guide](FORMAT.md) explains how a second implementation can produce t
 - Whether the right people can see a synthetic note and others cannot.
 - Whether an approval is still pending after transfer.
 
-An unobserved condition stays unknown. One known failure is enough to fail the affected check. Two separate review choices keep concerns outside the automated rules visible.
+An unobserved condition stays unknown. One known failure is enough to fail the affected check. Either group can pause the run. A pause takes priority in the headline and the report. Changing a condition reopens any clear reviews while preserving existing pauses.
 
 ## Boundaries
 
