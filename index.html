@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7f0">
+<meta name="description" content="An open rehearsal for nonprofit teams changing software. Check six fictional follow-ups before a real handoff. No accounts or case files needed.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>The Monday Test · A handoff rehearsal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23243163'/%3E%3Cpath d='M7 25V11l11 11L29 11v14' fill='none' stroke='%23dbf888' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="replay.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#exercise">Skip to rehearsal</a>
+<header>
+  <div class="shell bar">
+    <div class="brand"><svg class="logo" width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M7 26V11l11 11L29 11v15" fill="none" stroke="#dbf888" stroke-linejoin="round" stroke-width="4"/><circle cx="18" cy="10" r="2.2" fill="#dbf888"/></svg>The Monday Test</div>
+    <nav aria-label="Rehearsal mode"><button type="button" id="example" aria-pressed="true">Example</button><button type="button" id="team" aria-pressed="false">Team rehearsal</button></nav>
+    <button type="button" id="guide" class="quiet"><span class="help" aria-hidden="true">?</span> How it works</button>
+  </div>
+</header>
+<main id="main" class="shell">
+  <noscript>This exercise needs JavaScript enabled. No server connection is required for the local edition.</noscript>
+  <section class="intro" aria-labelledby="headline">
+    <div class="story">
+      <div class="overline" id="kicker">Service continuity &nbsp; / &nbsp; Fictional example</div>
+      <h1 id="headline">Did the promises move, too?</h1>
+      <p id="lead">A nonprofit changes software on Friday. Check what the next shift can actually do on Monday.</p>
+    </div>
+    <div id="map" aria-hidden="true"></div>
+  </section>
+  <section class="teamBrief" id="teamBrief" hidden aria-label="Team setup">
+    <div><strong>Set up in a training space.</strong> Use the six fictional cards. Keep outbound messages off. Two people take turns as the old and new desks. Record only what they see.</div>
+    <button type="button" class="lined" id="instruction">Field guide</button>
+    <label class="time">Callback due by <select id="due"><option value="h9">9 am</option><option value="h10" selected>10 am</option><option value="h12">Noon</option></select></label>
+  </section>
+  <div class="toolbar">
+    <div id="totals" aria-label="Summary"></div>
+    <div class="tools">
+      <button type="button" class="quiet" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 1 2.64 6.36M3 5v7h7"/></svg>Reset</button>
+      <button type="button" class="compare" id="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4c4 0 5 12 10 12h4m-4-4 4 4-4 4M3 18h4c4 0 5-12 10-12h4m-4-4 4 4-4 4"/></svg>Compare runs</button>
+      <button type="button" class="lined" id="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l4 4v16H6z M10 11h5m-5 5h5M14 2v5h5"/></svg>View report</button>
+    </div>
+  </div>
+  <div class="workspace" id="exercise">
+    <aside aria-label="Test cases">
+      <div class="casehead"><span>Handoff checks</span><span id="counter"></span></div>
+      <div id="cases"></div>
+      <div class="smallpicker"><label for="pick">Choose a check</label><select aria-label="Choose a check" id="pick"></select></div>
+      <div class="note" id="note"></div>
+    </aside>
+    <section class="detail" aria-labelledby="caseTitle">
+      <div class="idrow"><div class="overline" id="caseIndex"></div><div id="state"></div></div>
+      <h2 id="caseTitle" tabindex="-1"></h2>
+      <div class="timeline">
+        <div><h3>Friday</h3><p id="friday"></p></div>
+        <div><h3>What changed</h3><p id="change"></p></div>
+        <div><h3>Monday’s test</h3><p id="want"></p></div>
+      </div>
+      <p id="observe" hidden></p>
+      <div class="evidenceHead"><h3 id="evidenceLabel">Observed on Monday</h3><button id="edit" class="linkbutton" type="button">Change observations</button></div>
+      <div id="observations"></div>
+      <div class="explain" id="explain"></div>
+      <div class="actions">
+        <button class="primary" type="button" id="repair">Simulate a fix</button>
+        <button class="quiet" type="button" id="undo" hidden>Undo</button>
+        <button class="next" type="button" id="next">Next check <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+  </div>
+  <section class="review" id="review" hidden aria-labelledby="reviewHead">
+    <div><h2 id="reviewHead">Would either group pause?</h2><p>Review the six checks together. A local concern can stop a rehearsal even when the software reports six passes. Record no personal details.</p></div>
+    <div id="votes">
+      <label>People who use the service<select id="resident"><option value="pending">Not reviewed</option><option value="hold">Pause and revisit</option><option value="clear">No concern raised</option></select></label>
+      <label>Frontline staff<select id="staff"><option value="pending">Not reviewed</option><option value="hold">Pause and revisit</option><option value="clear">No concern raised</option></select></label>
+    </div>
+    <div id="reviewStatus" class="reviewLine"></div>
+  </section>
+  <div class="after" id="after">
+    <div><strong>Take it to your team.</strong><p>Run a paper drill or try the cases in a training workspace. No real names or case files.</p></div>
+    <button id="start" type="button" class="lined">Start a rehearsal <span aria-hidden="true">→</span></button>
+  </div>
+  <footer>
+    <span>Prototype v1.0 &nbsp;·&nbsp; Fictional cases &nbsp;·&nbsp; No information entered here is sent to a server.</span>
+    <a href="https://github.com/ramizwebti/monday-test" target="_blank" rel="noopener noreferrer">Source &amp; tests ↗</a>
+  </footer>
+</main>
+<div class="sr" id="live" role="status" aria-live="polite" aria-atomic="true"></div>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="modalbar"><h2 id="modalTitle" tabindex="-1">How to run the test</h2><button class="close" id="close" aria-label="Close" type="button">×</button></div>
+  <div id="modalBody"></div>
+  <div id="modalActions"></div>
+</dialog>
+<div id="printArea"></div>
+</body>
+</html>

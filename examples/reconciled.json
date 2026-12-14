@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "mode": "example",
+  "due": "h10",
+  "rows": {
+    "M01": {
+      "owner": "on",
+      "taken": "yes",
+      "time": "h10",
+      "arrived": "yes"
+    },
+    "M02": {
+      "consent": "withdrawn",
+      "old": "zero",
+      "next": "zero",
+      "arrived": "yes"
+    },
+    "M03": {
+      "old": "zero",
+      "next": "one",
+      "arrived": "yes"
+    },
+    "M04": {
+      "channel": "text",
+      "voice": "no",
+      "arrived": "yes"
+    },
+    "M05": {
+      "staff": "yes",
+      "volunteer": "no",
+      "arrived": "yes"
+    },
+    "M06": {
+      "state": "pending",
+      "reviewer": "yes",
+      "released": "no",
+      "arrived": "yes"
+    }
+  }
+}
